@@ -1,0 +1,144 @@
+/* Prose rendered from Markdown by the host workflow. */
+.post > pre {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin: 16px 0;
+  overflow: auto;
+  padding: 12px 18px;
+  tab-size: 4;
+  overflow-wrap: normal;
+}
+
+.post > pre code {
+  font-size: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+.post > table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 16px 0;
+}
+
+.post .scroll {
+  max-width: 100%;
+}
+
+.post .callout > p {
+  margin-top: 8px;
+}
+
+.post .fold > div > :first-child {
+  margin-top: 16px;
+}
+
+.post .fold li > .code {
+  margin: 10px 0;
+}
+
+.post .canvas-buttons output {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Component-specific adjustments. */
+#xdp-placement .canvas,
+#ebpf-overview .canvas,
+#packet-data .canvas,
+#ipv4-header .canvas,
+#packet-filter .canvas {
+  margin-bottom: 0;
+}
+
+/* Keep stepped-canvas explanations at a stable height while stepping. */
+#ebpf-overview .step-text { min-height: 72px; }
+#packet-filter .step-text { min-height: 72px; }
+#packet-data .step-text { min-height: 48px; }
+#ipv4-header .step-text { min-height: 48px; }
+
+@media (max-width: 700px) {
+  #ebpf-overview .step-text { min-height: 96px; }
+  #packet-data .step-text { min-height: 72px; }
+  #ipv4-header .step-text { min-height: 72px; }
+}
+
+@media (max-width: 480px) {
+  #ebpf-overview .step-text { min-height: 120px; }
+  #packet-filter .step-text { min-height: 96px; }
+}
+
+@media (max-width: 380px) {
+  #ebpf-overview .step-text { min-height: 144px; }
+  #packet-filter .step-text { min-height: 120px; }
+  #packet-data .step-text { min-height: 96px; }
+}
+
+@media (max-width: 340px) {
+  #ebpf-overview .step-text { min-height: 168px; }
+  #packet-filter .step-text { min-height: 144px; }
+}
+
+@media (max-width: 640px) {
+  .post .scroll table {
+    min-width: 560px;
+  }
+}
+
+.post > h1 {
+  margin-bottom: 16px;
+}
+
+/* Initial canvas sizes match the aspect ratios applied by article.js. */
+#xdp-placement,
+#ebpf-overview,
+#packet-data,
+#ipv4-header,
+#packet-filter {
+  container-type: inline-size;
+}
+
+#xdp-placement canvas { height: clamp(150px, 24cqw, 220px); }
+
+#ebpf-overview canvas { aspect-ratio: 2.4; }
+@container (max-width: 621.98px) { #ebpf-overview canvas { aspect-ratio: 1; } }
+@container (max-width: 381.98px) { #ebpf-overview canvas { aspect-ratio: 0.8; } }
+
+#packet-data canvas { height: 300px; }
+@container (max-width: 721.98px) { #packet-data canvas { height: 255px; } }
+
+#ipv4-header canvas { height: 320px; }
+#ipv4-header[data-review-step="0"] canvas,
+#ipv4-header[data-review-step="1"] canvas { height: 150px; }
+#ipv4-header[data-review-step="2"] canvas { height: 176px; }
+
+@container (max-width: 621.98px) {
+  #ipv4-header canvas { height: 285px; }
+  #ipv4-header[data-review-step="0"] canvas,
+  #ipv4-header[data-review-step="1"] canvas { height: 128px; }
+  #ipv4-header[data-review-step="2"] canvas { height: 156px; }
+}
+
+@container (max-width: 316.98px) {
+  #ipv4-header canvas { height: 380px; }
+  #ipv4-header[data-review-step="0"] canvas,
+  #ipv4-header[data-review-step="1"] canvas { height: 128px; }
+  #ipv4-header[data-review-step="2"] canvas { height: 165px; }
+}
+
+#packet-filter canvas { aspect-ratio: 1.7778; }
+@container (max-width: 621.98px) { #packet-filter canvas { aspect-ratio: 1; } }
+@container (max-width: 381.98px) { #packet-filter canvas { aspect-ratio: 0.8; } }
+
+.post .scroll table code {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+.post .code .bar .copy {
+  width: 88px;
+  justify-content: center;
+}

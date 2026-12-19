@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "mode": "hosted",
+  "target": "canvas-demo",
+  "apiVersion": "1",
+  "output": {
+    "format": "html-fragment",
+    "files": ["article.html", "article.css", "article.js", "assets/"]
+  },
+  "preview": "preview.html",
+  "documentation": "components.md",
+  "provides": {
+    "styles": ["theme.css"],
+    "scripts": ["canvas.js"],
+    "components": ["code", "table", "canvas"],
+    "javascript": ["Blog.createCanvas"]
+  }
+}

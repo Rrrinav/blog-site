@@ -1,0 +1,37 @@
+<main>
+    <section class="hero">
+        <div>
+            <h1>Hi, I’m $author<span>.</span></h1>
+            <p>I’m a programmer and a software engineer from $location. I work on firmware.</p>
+            <p>I like following diving deep into the topics and understanding them properly. I also write what I learn.</p>
+        </div>
+        <figure><canvas tabindex="0" hidden id="tawi" aria-label="$location riverfront"></canvas>
+            <figcaption class="demo-switcher" hidden><span></span><button data-step="-1"
+                    aria-label="Previous scene">←</button><button data-step="1" aria-label="Next scene">→</button>
+            </figcaption>
+        </figure>
+    </section>
+    <section id="writings">
+        <div class="pair">
+            <h2>Writings</h2>
+            <div id="filters" hidden><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8">
+                        <circle cx="10" cy="10" r="6.5" />
+                        <path d="m15 15 6 6" />
+                    </svg><input type="search" placeholder="Search writings"
+                        aria-label="Search writings"></label><button id="tag-toggle" aria-expanded="false"
+                    aria-controls="tag-panel">Tags</button>
+                <div id="tag-panel" hidden><input type="search" placeholder="Find a tag" aria-label="Find a tag">
+                    <div role="group" aria-label="Filter by tag"></div>
+                </div>
+            </div>
+        </div>
+        <div class="search-status" hidden><output aria-live="polite"></output><button class="plain" type="button">Clear
+                filters</button></div>
+        <div id="series" class="tree">
+            $rows
+        </div>
+        <p role="status" hidden>No matching posts. Try another search or tag.</p>
+    </section>
+</main>
+<script>if (document.getElementById('series')?.textContent.trim() === String.fromCharCode(36) + 'rows') location.replace('dist/index.html')</script>

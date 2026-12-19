@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canvas notebook</title>
+</head>
+<body>
+  <header>Canvas notebook</header>
+  <article id="post-content"><!-- ARTICLE --></article>
+  <script>
+    // Translate this demo's step state for the local review tools.
+    addEventListener('DOMContentLoaded', () => {
+      for (const figure of document.querySelectorAll('figure[data-step]')) {
+        const sync = () => { figure.dataset.reviewStep = figure.dataset.step };
+        sync();
+        new MutationObserver(sync).observe(figure, { attributeFilter: ['data-step'] });
+        figure.addEventListener('preview:restore-step', event => {
+          figure.querySelectorAll('button')[event.detail.step ? 1 : 0].click();
+        });
+      }
+    });
+  </script>
+</body>
+</html>

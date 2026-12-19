@@ -1,0 +1,37 @@
+{
+  "items": [
+    {
+      "type": "series",
+      "title": "Writing a Naive Bayes packet filter using eBPF.",
+      "description": "Catch a packet as soon as possible and stop it before it does any harm",
+      "tags": [ "eBPF", "Linux", "probability" ],
+      "blogs": [
+        {
+          "type": "blog",
+          "title": "Basic of eBPF and eBPF programming",
+          "excerpt": "Does linux kernel support callbacks? let us figure out",
+          "tags": [ "linux", "eBPF", "XDP", "c", "c++"],
+          "path": "posts/basics_of_ebpf",
+          "id": "part-one-eBPF",
+          "status": "ongoing",
+          "published": "2026-12-08"
+        },
+        {
+          "type": "blog",
+          "title": "Naive Bayse classifier and using it in eBPF",
+          "excerpt": "How did a single formula does most basic classification and how to use it.",
+          "tags": [ "Probability", "Naive Bayes", "c/c++", "eBPF" ],
+          "path": "posts/counter",
+          "id": "final-part-eBPF",
+          "status": "planned",
+          "published": "2026-12-16",
+          "updated": "2026-12-18"
+        }
+      ],
+      "id": "series-eBPF",
+      "status": "ongoing",
+      "published": "2026-12-16",
+      "updated": "2026-12-18"
+    }
+  ]
+}

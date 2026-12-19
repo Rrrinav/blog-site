@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "mode": "hosted",
+  "target": "rinavs-blog",
+  "apiVersion": "1.0.0",
+  "output": {
+    "format": "html-fragment",
+    "files": ["article.html", "article.css", "article.js", "assets/"],
+    "required": ["article.html"]
+  },
+  "provides": {
+    "styles": ["theme.css", "style.css"],
+    "resources": [
+      "assets/fonts/commit-mono.woff2",
+      "assets/fonts/inter.woff2",
+      "assets/fonts/space-grotesk.woff2"
+    ],
+    "components": ["code", "table", "canvas", "callout", "figure", "references", "fold", "file-tree", "nodes", "equation", "footnote", "controls"],
+    "javascript": ["Blog.createCanvas", "Blog.tokens", "Blog.table_of_contents"]
+  },
+  "preview": {
+    "shell": "preview.html",
+    "slot": "<!-- ARTICLE -->",
+    "scripts": ["main.js", "canvas.js"]
+  },
+  "visual": "design_sheet.html",
+  "documentation": "components.md"
+}

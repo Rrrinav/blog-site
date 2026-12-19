@@ -1,0 +1,16 @@
+.site-nav a {
+  color: var(--mut);
+  font: 400 12px var(--m);
+  text-decoration: none;
+}
+.site-nav a:hover { color: var(--y); }
+.site-home { grid-column: 1 / -1; max-width: 900px; }
+.site-home h2 { margin-top: 44px; }
+.post-list { display: grid; gap: 1px; border: 1px solid var(--bd); background: var(--bd); }
+.post-card { display: block; padding: 18px 20px; background: var(--bg); color: var(--tx); text-decoration: none; }
+.post-card:hover { background: var(--k); }
+.post-card h3 { margin: 0 0 6px; color: var(--w); font-size: 19px; }
+.post-card p { margin: 0; color: var(--mut); }
+.post-card .post-meta { margin-top: 10px; color: var(--c); font: 400 11px var(--m); }
+.post-empty { padding: 18px 20px; margin: 0; color: var(--mut); background: var(--bg); }
+@media (max-width: 899px) { .site-home { padding-top: 36px; } }

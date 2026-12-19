@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title><!-- SITE_NAME --></title>
+  <meta name="site-name" content="<!-- SITE_NAME -->">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Sans+Condensed:wght@600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/preview.css">
+  <!-- ARTICLE_VERSION -->
+  <!-- POST_STYLES -->
+  <script src="/assets/site.js" defer></script>
+  <script src="/assets/review.js" defer></script>
+  <script src="/assets/picker.js" defer></script>
+  <!-- POST_SCRIPT -->
+  <script src="/assets/preview.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="in">
+      <a class="logo" href="#top"><i></i><!-- SITE_NAME --><span id="site-topic" hidden></span></a>
+      <!-- CONTROLS --><div class="preview-controls">
+        <!-- REVIEW_REVISION -->
+        <button class="btn" id="select-element" type="button" aria-pressed="false">Select element</button>
+      </div><!-- /CONTROLS -->
+    </div>
+  </header>
+  <div class="wrap" id="top">
+    <details class="toc" id="td" open>
+      <summary>On this page</summary>
+      <nav id="tn" aria-label="Table of contents"><!-- CONTENTS --></nav>
+      <div class="pg"><span id="pp">0%</span> read<i><b id="pb"></b></i></div>
+    </details>
+    <main class="doc" id="post-content">
+      <!-- ARTICLE -->
+    </main>
+  </div>
+  <!-- FORMS --><p id="picker-status" role="status"></p>
+  <dialog id="change-request" aria-labelledby="change-request-title">
+    <form class="review-form">
+      <h2 id="change-request-title">Request a change</h2>
+      <p id="request-target"></p>
+      <button class="btn" id="request-parent" type="button">Select parent</button>
+      <div class="review-feedback">
+        <label>What should change?<textarea name="instructions" rows="4" maxlength="1000" required></textarea></label>
+      </div>
+      <div class="review-actions">
+        <button class="btn p" type="submit">Queue request</button>
+        <button class="btn" id="request-cancel" type="button">Cancel</button>
+      </div>
+      <p class="review-status" role="status"></p>
+    </form>
+  </dialog>
+  <template id="annotation-review">
+    <p data-review-reason></p>
+    <p class="review-proposal" data-review-proposal></p>
+    <form class="review-form">
+      <div class="review-actions">
+        <button class="btn p" type="button" value="accept">Accept</button>
+        <button class="btn" type="button" value="suggest">Suggest changes</button>
+        <button class="btn" type="button" value="reject">Reject</button>
+      </div>
+      <div class="review-feedback" hidden>
+        <label>What should the AI change?<textarea name="feedback" rows="3" maxlength="2000"></textarea></label>
+        <button class="btn" type="submit">Save feedback</button>
+      </div>
+    </form>
+    <p class="review-status" role="status"></p>
+  </template><!-- /FORMS -->
+  <footer>
+    <span id="site-footer-title"><!-- SITE_NAME --></span>
+    <a class="l" href="#top">Back to top</a>
+  </footer>
+</body>
+</html>

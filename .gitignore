@@ -1,0 +1,22 @@
+# Local drafts, review history, caches and workflow exports
+/ai-workflow/projects/*/current/
+/ai-workflow/projects/*/revisions/
+/ai-workflow/projects/*/input/blog.md
+/ai-workflow/projects/*/ai-cache/
+/ai-workflow/projects/*/finalized/
+/ai-workflow/site/
+
+# Generated site and preview snapshot
+/static-site/dist/
+/static-site/target/
+/static-site/contract/
+
+# Dependencies and Python caches
+node_modules/
+__pycache__/
+*.py[cod]
+
+# Local environment
+.env
+.env.*
+!.env.example

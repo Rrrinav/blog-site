@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="$language" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>$heading · $title</title>
+<meta name="description" content="$desc">
+$robots
+<link rel="canonical" href="$canonical">
+<script>document.documentElement.classList.add('js');try{if(localStorage.theme==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+<link rel="stylesheet" href="${root}theme.css">
+<link rel="stylesheet" href="${root}style.css">
+<link rel="alternate" type="application/rss+xml" title="$title" href="${root}rss.xml">
+<script defer src="${root}main.js"></script>
+$extra
+</head>
+<body id="top" class="$kind"><div class="frame">
+$header
+$content
+$footer
+</div></body></html>

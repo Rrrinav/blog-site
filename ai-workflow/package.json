@@ -1,0 +1,26 @@
+{
+  "name": "blog-workflow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first Markdown blog with generated components, a review log, and a static export.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node scripts/server.js",
+    "check:blocks": "node scripts/check-ai-blocks.js",
+    "check:preview": "node scripts/check-preview.js",
+    "change-design-sheet": "node scripts/workflow.js --change-design-sheet",
+    "build": "node scripts/workflow.js --build",
+    "finalize": "node scripts/workflow.js --finalize",
+    "snapshot": "node scripts/review-log.js snapshot",
+    "revert": "node scripts/review-log.js revert",
+    "test": "node --test",
+    "site": "node scripts/build-site.js",
+    "guard": "node scripts/guard.js"
+  },
+  "dependencies": {
+    "markdown-it": "^15.0.3",
+    "parse5": "^7.3.0"
+  }
+}

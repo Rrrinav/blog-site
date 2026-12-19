@@ -1,0 +1,104 @@
+@font-face {
+    font-family: "Inter";
+    font-weight: 100 900;
+    src: url(assets/fonts/inter.woff2) format("woff2")
+}
+
+@font-face {
+    font-family: "Space Grotesk";
+    font-weight: 300 700;
+    src: url(assets/fonts/space-grotesk.woff2) format("woff2")
+}
+
+@font-face {
+    font-family: "Commit Mono";
+    font-weight: 400;
+    src: url(assets/fonts/commit-mono.woff2) format("woff2")
+}
+
+:root {
+    --body: Inter, sans-serif;
+    --head: "Space Grotesk", sans-serif;
+    --mono: "Commit Mono", monospace;
+    --radius: 4px;
+    --ink: var(--text);
+    --font-body: var(--body);
+    --font-head: var(--head);
+    --font-code: var(--mono);
+    --article-measure: var(--measure);
+    --title-size: clamp(38px, 5vw, 56px);
+    --section-size: clamp(29px, 4vw, 36px);
+    --subsection-size: clamp(23px, 3vw, 27px);
+    --minor-size: 21px;
+    --prose-size: 18px;
+    --code-size: 14px;
+    --meta-size: 13px;
+    --outline-width: 280px;
+    --outline-gap: 40px;
+    --ui-duration: 200ms;
+    --diagram-duration: 220ms;
+    --measure: 1008px;
+    --bg: #F3F2EC;
+    --surface: #E8E9E1;
+    --text: #252B27;
+    --muted: #687168;
+    --teal: #367A69;
+    --gold: #8C6D42;
+    --border: #CED3C9;
+    --note: var(--muted);
+    --info: #326C8C;
+    --success: #387343;
+    --warning: #916313;
+    --error: #A7463D;
+    --kw: #87558C;
+    --type: #347E78;
+    --str: #667A34;
+    --num: #9A6136;
+    --fn: #80643B;
+    --comment: #74796D;
+    color-scheme: light
+}
+
+[data-theme=dark] {
+    --bg: #0C0E0D;
+    --surface: #201E1B;
+    --text: #F3E5D0;
+    --muted: #9C948B;
+    --teal: #6EAA9C;
+    --gold: #C9A77C;
+    --border: #39352F;
+    --note: var(--muted);
+    --info: #86AFC6;
+    --success: #8FBD91;
+    --warning: #D7B477;
+    --error: #D88B83;
+    --kw: #C7A6C9;
+    --type: #8BB9B2;
+    --str: #B7C58B;
+    --num: #D2AB80;
+    --fn: #D8C7A0;
+    --comment: #8F9187;
+    color-scheme: dark
+}
+
+:root {
+    --far: #779689;
+    --near: #367A69;
+    --sun: #98662E;
+    --accent: var(--teal);
+    --line: 1px solid var(--border)
+}
+
+[data-theme=dark] {
+    --far: #55847B;
+    --near: #83BCAD;
+    --sun: #E4BD86
+}
+
+@media(max-width:700px) {
+    :root {
+        --minor-size: 19px;
+        --prose-size: 17px;
+        --meta-size: 12px
+    }
+}
