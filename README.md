@@ -23,4 +23,4 @@ Run these commands from the repository root. Replace `<project>` with the projec
 
 In **Settings → Pages → Build and deployment**, choose **GitHub Actions** as the source. Check that the URL and repository in [site.json](static-site/site.json) match the Pages destination.
 
-The [Pages workflow](.github/workflows/pages.yml) runs when a push to `main` changes `static-site/` or the workflow itself. You can also run it manually from **Actions** on `main`. It validates the site and contract, builds the website and publishes only `static-site/dist/`. Both `dist/` and `contract/` are generated locally and ignored by Git.
+The [Pages workflow](.github/workflows/pages.yml) runs when a push to `master` changes `static-site/` or the workflow itself. You can also run it manually from **Actions** on `master`. It validates the site and contract, builds the website and publishes only `static-site/dist/`. Both `dist/` and `contract/` are generated locally and ignored by Git.

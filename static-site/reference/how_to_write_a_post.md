@@ -1150,7 +1150,7 @@ To preview a fragment in the snapshot, copy the generated `target/` folder, repl
 1. Set `status` to `published` and verify dates/excerpt/tags; for series, place the blog object in the series `blogs` array in reading order exactly once. Keep paths stable once shared.
 2. Run `python3 build.py --check`, preview both themes and mobile, check no-JS reading (lists, series, article, outline, code, references), and run unittest/browser checks when available.
 3. Configure `site.json` (title, author, location, URL, GitHub, repository, description, language, readingWpm). Enable GitHub Issues if using the correction link; configure Pages for GitHub Actions.
-4. Commit source changes (post folder and `blog-entries.json`) and push to `main`; `.github/workflows/pages.yml` validates `python3 build.py --check`, builds with `SITE_URL` from Pages, and uploads/deploys `dist/` only. For branch hosting, build with the right URL/repository and publish the contents of `dist/` alone — never publish the source tree or drafts.
+4. Commit source changes (post folder and `blog-entries.json`) and push to `master`; `.github/workflows/pages.yml` validates `python3 build.py --check`, builds with `SITE_URL` from Pages, and uploads/deploys `dist/` only. For branch hosting, build with the right URL/repository and publish the contents of `dist/` alone — never publish the source tree or drafts.
 
 The root `index.html` is a source template with `$rows` placeholders. Open `dist/index.html` for a file preview (the root source template also has a small inline redirect to `dist/index.html` when opened directly with placeholder content). Do not edit generated files.
 

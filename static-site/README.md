@@ -20,7 +20,7 @@ See [How to write a blog post](reference/how_to_write_a_post.md) for a complete 
 1. Put the trusted Hosted export under posts/my-topic/. Keep article.html, optional article.css, article.js and assets/. No page wrapper or title is needed.
 2. Add a blog object to blog-entries.json. Copy the Unicode example for a diagram or the I²C example for text. Keep the path stable. Remove requires when the canvas helper is unnecessary.
 3. Run python3 build.py --check. Review the site locally. Check the four demonstration posts, dates and profile details before your first push.
-4. Configure site.json. The example uses rrrinav/rrrinav.github.io. Enable Issues for corrections. In the repository’s Pages settings select GitHub Actions. Commit the source, including .github/workflows/pages.yml, and push to main. The workflow builds and deploys dist/ only.
+4. Configure site.json. The example uses rrrinav/rrrinav.github.io. Enable Issues for corrections. In the repository’s Pages settings select GitHub Actions. Commit the source, including .github/workflows/pages.yml, and push to master. The workflow builds and deploys dist/ only.
 
 To use a prebuilt site with branch hosting, set the correct URL and repository before building. Publish the contents of dist/ alone. Never publish the source tree, especially when it contains drafts.
 

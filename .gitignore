@@ -1,9 +1,6 @@
 # Local drafts, review history, caches and workflow exports
-/ai-workflow/projects/*/current/
-/ai-workflow/projects/*/revisions/
-/ai-workflow/projects/*/input/blog.md
-/ai-workflow/projects/*/ai-cache/
-/ai-workflow/projects/*/finalized/
+/ai-workflow/projects/*
+!/ai-workflow/projects/.gitkeep
 /ai-workflow/site/
 
 # Generated site and preview snapshot
