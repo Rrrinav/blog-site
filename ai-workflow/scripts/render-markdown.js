@@ -55,6 +55,7 @@ function readMarkdown(markdown, config = {}, { strict = false } = {}) {
   const lines = markdown.split(/\r?\n/);
   const env = { hosted: config.designTarget?.mode === 'hosted' };
   const tokens = md.parse(markdown, env);
+  if (env.hosted && config.designTarget.provides?.components?.includes('callout')) formatCallouts(tokens);
   const pieces = [];
   for (let index = 0; index < tokens.length;) {
     const first = tokens[index];
@@ -109,7 +110,9 @@ function assignProseAnchors(pieces, previous) {
     return;
   }
   for (const piece of fresh) {
-    const matches = existing.filter(node => node.tagName === tag(piece) &&
+    // A saved alert may still use the original blockquote wrapper.
+    const matches = existing.filter(node => (node.tagName === tag(piece) ||
+      (piece.first.type === 'blockquote_open' && tag(piece) === 'div' && node.tagName === 'blockquote')) &&
       (source(node) === piece.source || (piece.first.type === 'heading_open' && source(node) === piece.tokens[1]?.content)));
     if (matches.length === 1 && !fresh.some(other => other.old === matches[0])) piece.old = matches[0];
   }
@@ -125,6 +128,27 @@ function assignProseAnchors(pieces, previous) {
     const piece = fresh[left + 1];
     if (end - start === 1 && existing[start].tagName === tag(piece) &&
         !fresh.some(other => other.old === existing[start])) piece.old = existing[start];
+  }
+}
+
+const callouts = {
+  NOTE: ['note', 'Note'], TIP: ['success', 'Tip'], IMPORTANT: ['info', 'Important'],
+  WARNING: ['warning', 'Warning'], CAUTION: ['error', 'Caution'],
+};
+
+function formatCallouts(tokens) {
+  for (const [i, open] of tokens.entries()) {
+    if (open.type !== 'blockquote_open' || tokens[i + 1]?.type !== 'paragraph_open') continue;
+    const inline = tokens[i + 2];
+    const marker = /^\[!([A-Z]+)\](?:\n|$)/.exec(inline.content)?.[1];
+    if (!Object.hasOwn(callouts, marker)) continue;
+    const [tone, label] = callouts[marker];
+    const close = tokens.find((token, j) => j > i && token.level === open.level && token.type === 'blockquote_close');
+    open.tag = close.tag = 'div';
+    open.attrSet('class', 'callout ' + tone);
+    tokens[i + 1].hidden = tokens[i + 3].hidden = true;
+    // Only the fixed label is HTML. Markdown-it still escapes and formats the body.
+    inline.children.splice(0, 2, { type: 'html_inline', content: '<b>' + label + '</b>' });
   }
 }
 

@@ -221,11 +221,19 @@ for(const item of document.querySelectorAll('.code .copy')){
 }
 const post=document.querySelector('.post');
 if(post){
+  function copyFeedback(control,text,restore,done){
+    clearTimeout(control._copyTimer);
+    control.textContent=text;
+    control.classList.toggle('done',!!done);
+    control._copyTimer=setTimeout(()=>{
+      control.textContent=restore;
+      control.classList.remove('done');
+    },1800);
+  }
   async function copyLink(control,url,label){
     try{
       await navigator.clipboard.writeText(url);
-      control.textContent='Copied';
-      setTimeout(()=>control.textContent=label,1800);
+      copyFeedback(control,'Copied',label);
     }catch{window.prompt('Copy link',url)}
   }
   document.querySelectorAll('.copy-link').forEach(b=>{
@@ -264,12 +272,11 @@ if(post){
     }
     const commands=[...raw.querySelectorAll('.command')];
     const text=commands.length?commands.map(c=>c.textContent).join('\n'):raw.textContent;
-    try{await navigator.clipboard.writeText(text);b.textContent='Copied';b.classList.add('done')}
+    try{await navigator.clipboard.writeText(text);copyFeedback(b,'Copied','Copy',true)}
     catch{
-      if(text===code.textContent){getSelection().selectAllChildren(code);b.textContent='Selected'}
+      if(text===code.textContent){getSelection().selectAllChildren(code);copyFeedback(b,'Selected','Copy')}
       else window.prompt('Copy code',text);
     }
-    setTimeout(()=>{b.textContent='Copy';b.classList.remove('done')},1800)
   });
   const panel=document.querySelector('.outline>details');
   if(!panel){addAnchors();return}

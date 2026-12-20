@@ -145,6 +145,20 @@ def ordinal(index):
     return f'<span class="ordinal">{index:02} · </span>'
 
 
+def article_link(p):
+    status = ' <small class="ongoing">[ongoing]</small>' if p.get("status") == "ongoing" else ""
+    return f'<a class="title" href="{p["path"]}/index.html">{escape(p["title"])}</a>{status}'
+
+
+def latest_writing(posts):
+    post = next((p for p in posts if p["listed"]), None)
+    if not post:
+        return ""
+    return (f'<section class="latest"><h2>Latest writing</h2>'
+            f'<div class="entry">{stamp(post["published"])}<div>{article_link(post)}'
+            f'<p>{escape(post["excerpt"])}</p></div></div></section>')
+
+
 def entry(p, index=None):
     tags = "".join(f"<span>{escape(t)}</span>" for t in p["tags"])
     body, _ = article_markup(read(Path(p["path"]) / "article.html"))
@@ -152,8 +166,7 @@ def entry(p, index=None):
     headings = escape(" ".join(" ".join(info.headings).split()))
     prose = escape(" ".join(" ".join(info.prose).split()))
     return (f'<div class="entry" data-headings="{headings}" data-prose="{prose}">{stamp(p["published"])}<div>'
-            f'{ordinal(index) if index else ""}<a class="title" href="{
-        p["path"]}/index.html">{escape(p["title"])}</a>'
+            f'{ordinal(index) if index else ""}{article_link(p)}'
         f'<p>{escape(p["excerpt"])}</p><div class="tags">{tags}</div></div></div>')
 
 
@@ -558,7 +571,8 @@ def generate(out, target=False):
                 copy(name, out/name)
         values = dict(author=escape(site["author"]), location=escape(
             site["location"]), github=escape(site["github"]))
-        home = template("index.html", rows="\n".join(listing(items)), **values)
+        home = template("index.html", latest=latest_writing(posts),
+                        rows="\n".join(listing(items)), **values)
         write(out/"index.html", render(site, "home", "Writings",
               site["description"], home, extra='<script defer src="landscape.js"></script>'))
         write(out/"about.html", render(site, "about-page", "About",

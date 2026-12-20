@@ -24,8 +24,42 @@ class Builds(unittest.TestCase):
         shutil.copytree(ROOT, self.src, ignore=shutil.ignore_patterns("contract", "target", "dist", ".git", "__pycache__"))
         self.out = self.src / "dist"
         self.manifest = self.src / "blog-entries.json"
-        self.data = json.loads(self.manifest.read_text())
+        self.write_post("posts/series-one", "<h2>Series one</h2><h3>Child section</h3><p>First article.</p>")
+        self.write_post("posts/series-two", "<h2>Series two</h2><p>Second article.</p>")
+        self.write_post("posts/unicode", "<h2>Unicode</h2><p>Unicode article.</p>",
+                        {"article.css": ".post {}", "article.js": "void 0"})
+        self.write_post("posts/i2c", "<h2>I2C</h2><p>Bus article.</p>")
+        self.write_post("posts/headers", "<h2>Headers</h2><p>Header article.</p>")
+        self.data = {"items": [
+            {"type": "series", "id": "series-test", "title": "Test series",
+             "description": "Fixture series", "tags": ["Test"], "status": "published",
+             "published": "2026-12-01", "blogs": [
+                 {"type": "blog", "id": "series-one", "title": "Series one",
+                  "excerpt": "First series article", "path": "posts/series-one",
+                  "tags": ["Series"], "status": "published", "published": "2026-12-08"},
+                 {"type": "blog", "id": "series-two", "title": "Series two",
+                  "excerpt": "Second series article", "path": "posts/series-two",
+                  "tags": ["Series"], "status": "published", "published": "2026-12-09"},
+             ]},
+            {"type": "blog", "id": "unicode", "title": "Unicode",
+             "excerpt": "Unicode fixture", "path": "posts/unicode",
+             "tags": ["Unicode"], "status": "published", "published": "2026-12-05"},
+            {"type": "blog", "id": "i2c", "title": "I2C",
+             "excerpt": "I2C fixture", "path": "posts/i2c",
+             "tags": ["Hardware"], "status": "published", "published": "2026-12-04"},
+            {"type": "blog", "id": "headers", "title": "Headers",
+             "excerpt": "Headers fixture", "path": "posts/headers",
+             "tags": ["HTTP"], "status": "published", "published": "2026-12-03"},
+        ]}
+        self.manifest.write_text(json.dumps(self.data))
         self.items = self.data["items"]
+
+    def write_post(self, path, html, extra=None):
+        folder = self.src / path
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder/"article.html").write_text(html)
+        for name, text in (extra or {}).items():
+            (folder/name).write_text(text)
 
     def build(self, *args, error=None):
         result = subprocess.run([sys.executable, "build.py", *args], cwd=self.src,
@@ -104,6 +138,30 @@ class Builds(unittest.TestCase):
         self.assertIn('aria-hidden="true">(current)</span></span></a>', page)
         self.assertIn('<div class="branch-body"><div class="branches">', page)
 
+    def test_latest_writing_and_ongoing_labels(self):
+        first, second = self.items[0]["blogs"]
+        second["status"] = "unlisted"
+        first["status"] = "ongoing"
+        self.items[1].update(status="planned", published="2026-12-12")
+        self.save()
+        self.build()
+        home = (self.out/"index.html").read_text()
+        latest, listings = home.split('<section id="writings">')
+        self.assertIn("Latest writing", latest)
+        self.assertIn('href="posts/series-one/index.html"', latest)
+        self.assertNotIn("data-prose=", latest)
+        self.assertEqual(latest.count("[ongoing]"), 1)
+        self.assertEqual(listings.count("[ongoing]"), 1)
+        self.assertNotIn("posts/series-two", home)
+        self.assertNotIn("posts/unicode", home)
+
+        self.items[1]["status"] = "published"
+        self.save()
+        self.build()
+        latest = (self.out/"index.html").read_text().split('<section id="writings">')[0]
+        self.assertIn('href="posts/unicode/index.html"', latest)
+        self.assertNotIn("[ongoing]", latest)
+
     def test_visibility(self):
         self.build()
         self.items[1]["status"] = "draft"
@@ -111,10 +169,10 @@ class Builds(unittest.TestCase):
         self.save()
         self.build()
         self.assertFalse((self.out/"posts/unicode").exists())
-        private = self.out/"posts/headers/index.html"
+        private = self.out/"posts/series-one/index.html"
         self.assertIn("noindex", private.read_text())
-        for f in [self.out/a for a in ("rss.xml","sitemap.xml","index.html","posts/counter/index.html")]:
-            self.assertNotIn("posts/headers", f.read_text())
+        for f in [self.out/a for a in ("rss.xml","sitemap.xml","index.html","posts/series-two/index.html")]:
+            self.assertNotIn("posts/series-one", f.read_text())
             self.assertNotIn("posts/unicode", f.read_text())
 
     def test_bad_metadata(self):

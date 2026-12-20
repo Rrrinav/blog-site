@@ -102,18 +102,20 @@
   }
 
   function copyCode(button, code) {
-    const label = button.textContent || 'Copy';
     const text = code.textContent.replace(/\n$/, '');
-    const restore = () => {
+    const flash = (label, done) => {
+      clearTimeout(button._copyTimer);
       button.textContent = label;
-      button.classList.remove('done');
+      button.classList.toggle('done', done);
+      button._copyTimer = setTimeout(() => {
+        button.textContent = 'Copy';
+        button.classList.remove('done');
+      }, 1800);
     };
     const write = async () => {
       try {
         await navigator.clipboard.writeText(text);
-        button.textContent = 'Copied';
-        button.classList.add('done');
-        setTimeout(restore, 1800);
+        flash('Copied', true);
       } catch {
         if (text === code.textContent) {
           const selection = getSelection();
@@ -121,8 +123,7 @@
           const range = document.createRange();
           range.selectNodeContents(code);
           selection.addRange(range);
-          button.textContent = 'Selected';
-          setTimeout(restore, 1800);
+          flash('Selected', false);
         } else {
           window.prompt('Copy code', text);
         }

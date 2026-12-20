@@ -2,15 +2,15 @@
   "items": [
     {
       "type": "series",
-      "title": "Writing a Naive Bayes packet filter using eBPF.",
-      "description": "Catch a packet as soon as possible and stop it before it does any harm",
-      "tags": [ "eBPF", "Linux", "probability" ],
+      "title": "Building a Naive Bayes packet filter with eBPF",
+      "description": "Start with a simple XDP packet filter, then teach it to classify traffic using Naive Bayes.",
+      "tags": ["Linux", "eBPF"],
       "blogs": [
         {
           "type": "blog",
-          "title": "Basic of eBPF and eBPF programming",
-          "excerpt": "Does linux kernel support callbacks? let us figure out",
-          "tags": [ "linux", "eBPF", "XDP", "c", "c++"],
+          "title": "eBPF basics and programming",
+          "excerpt": "How does the Linux kernel support callbacks? Build a packet counter with XDP, then turn it into a filter you can control from userspace.",
+          "tags": ["XDP", "C", "C++"],
           "path": "posts/basics_of_ebpf",
           "id": "part-one-eBPF",
           "status": "ongoing",
@@ -18,9 +18,9 @@
         },
         {
           "type": "blog",
-          "title": "Naive Bayse classifier and using it in eBPF",
-          "excerpt": "How did a single formula does most basic classification and how to use it.",
-          "tags": [ "Probability", "Naive Bayes", "c/c++", "eBPF" ],
+          "title": "Implementing a Naive Bayes classifier in eBPF",
+          "excerpt": "How can we use probability to decide which packets to drop? Train a Naive Bayes classifier and apply it in our eBPF filter.",
+          "tags": ["Probability", "Naive Bayes", "C", "C++"],
           "path": "posts/counter",
           "id": "final-part-eBPF",
           "status": "planned",
