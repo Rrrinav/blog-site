@@ -18,7 +18,7 @@
 <p id="passage-6c302255e5">By the end of this article, we'll have a packet filter running on the loopback interface. We'll start by counting packets, then write a small command-line tool to change the rules while the filter is running. With <code>ping</code> running in one terminal, we'll type <code>sudo ./filter block icmp</code> in another and watch the replies stop. We'll bring them back with <code>sudo ./filter allow icmp</code>, all without recompiling or reloading the eBPF program.</p>
 
 
-<p id="passage-f429b5b425">All the code in this repo can be found <a href="">here</a>.</p>
+<p id="passage-8095a624b4">All the code in this repo can be found <a href="https://github.com/Rrrinav/blog-site/tree/master/codes/eBPF-basics">here</a>.</p>
 
 
 <details id="requirements" class="fold requirements">
@@ -34,7 +34,7 @@
 </div>
 </details>
 
-<hr id="passage-cb3f91d54e">
+<hr id="passage-cb3f91d54e-12">
 
 
 <h2 id="history-of-ebpf">History of eBPF</h2>
@@ -1418,10 +1418,10 @@ int main(void)
 <p id="passage-a19f5389d9">Notice the ownership split. <code>link_fd</code> is a file descriptor returned by <code>bpf_link_create()</code> and is owned by our process, so <code>cleanup()</code> closes it explicitly. The program and map descriptors returned by <code>bpf_program__fd()</code> and <code>bpf_object__find_map_fd_by_name()</code> are borrowed from <code>obj</code>: <code>bpf_object__close(obj)</code> releases them, and closing them separately would risk a double close. <code>cleanup()</code> only releases resources; every error path reports its own reason and decides its own exit status. This error handling assumes libbpf 1.0 or newer: <code>bpf_object__open_file()</code> returns <code>nullptr</code> on failure, and APIs report errors as negative errno values.</p>
 
 
-<p id="passage-e42c02eab1-4">Compile and run it.</p>
+<p id="passage-e42c02eab1">Compile and run it.</p>
 
 
-<pre id="passage-5d566f05f6"><code class="language-bash">clang++ -O2 -Wall -std=c++20 main.cpp -o monitor -lbpf
+<pre id="passage-5d566f05f6-3"><code class="language-bash">clang++ -O2 -Wall -std=c++20 main.cpp -o monitor -lbpf
 sudo ./monitor
 </code></pre>
 
@@ -1812,10 +1812,10 @@ int handle_packet(struct xdp_md *ctx)
 </code></pre>
 
 
-<p id="passage-e42c02eab1-5">Compile and run it.</p>
+<p id="passage-e42c02eab1-2">Compile and run it.</p>
 
 
-<pre id="passage-614b709ac6-2"><code class="language-bash">clang -O2 -g -target bpf -c main.bpf.c -o main.bpf.o
+<pre id="passage-614b709ac6"><code class="language-bash">clang -O2 -g -target bpf -c main.bpf.c -o main.bpf.o
 sudo ./monitor
 </code></pre>
 
@@ -2385,10 +2385,10 @@ char _license[] SEC("license") = "GPL";
 </code></pre>
 
 
-<p id="passage-4164671136">Compile it.</p>
+<p id="passage-4164671136-2">Compile it.</p>
 
 
-<pre id="passage-d89569d370-2"><code class="language-bash">clang -O2 -g -target bpf -c main.bpf.c -o main.bpf.o
+<pre id="passage-d89569d370-3"><code class="language-bash">clang -O2 -g -target bpf -c main.bpf.c -o main.bpf.o
 </code></pre>
 
 
@@ -2471,15 +2471,15 @@ Protocol protocols[] = {
 <p id="passage-c3588a6649">Each counter's increment in the eBPF program is atomic, but reading the counters in this loop is not a single atomic snapshot: packets can arrive between lookups, and userspace is reading concurrently with updates. That is acceptable for approximate monitoring, but it is not a consistent view of all traffic at one instant.</p>
 
 
-<p id="passage-e42c02eab1-6">Compile and run it.</p>
+<p id="passage-e42c02eab1-3">Compile and run it.</p>
 
 
-<pre id="passage-5d566f05f6-2"><code class="language-bash">clang++ -O2 -Wall -std=c++20 main.cpp -o monitor -lbpf
+<pre id="passage-5d566f05f6-4"><code class="language-bash">clang++ -O2 -Wall -std=c++20 main.cpp -o monitor -lbpf
 sudo ./monitor
 </code></pre>
 
 
-<p id="passage-bf2739d650-2">The output looks something like this.</p>
+<p id="passage-bf2739d650">The output looks something like this.</p>
 
 
 <pre id="passage-3b9ae669ae"><code class="language-text">TCP : 0        UDP : 0        ICMP: 0
@@ -2796,11 +2796,11 @@ sudo ./monitor
 <p id="passage-fc40608918">In another terminal, start a continuous ping.</p>
 
 
-<pre id="passage-04fc25a8a3"><code class="language-bash">ping 127.0.0.1
+<pre id="passage-04fc25a8a3-2"><code class="language-bash">ping 127.0.0.1
 </code></pre>
 
 
-<p id="passage-32e119bc38-2">Replies resume.</p>
+<p id="passage-32e119bc38">Replies resume.</p>
 
 
 <h4 id="updating-a-map-from-userspace">Updating a map from userspace</h4>

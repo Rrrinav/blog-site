@@ -12,9 +12,9 @@
           "excerpt": "How does the Linux kernel support callbacks? Build a packet counter with XDP, then turn it into a filter you can control from userspace.",
           "tags": ["XDP", "C", "C++"],
           "path": "posts/basics_of_ebpf",
-          "id": "part-one-eBPF",
-          "status": "ongoing",
-          "published": "2026-12-08"
+          "id": "part-one-eBPF-naive-bayes-classifier",
+          "status": "published",
+          "published": "2026-12-20"
         },
         {
           "type": "blog",
@@ -22,7 +22,7 @@
           "excerpt": "How can we use probability to decide which packets to drop? Train a Naive Bayes classifier and apply it in our eBPF filter.",
           "tags": ["Probability", "Naive Bayes", "C", "C++"],
           "path": "posts/counter",
-          "id": "final-part-eBPF",
+          "id": "part-two-eBPF-naive-bayes-classifier",
           "status": "planned",
           "published": "2026-12-16",
           "updated": "2026-12-18"
