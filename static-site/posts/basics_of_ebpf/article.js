@@ -102,20 +102,18 @@
   }
 
   function copyCode(button, code) {
+    const label = button.textContent || 'Copy';
     const text = code.textContent.replace(/\n$/, '');
-    const flash = (label, done) => {
-      clearTimeout(button._copyTimer);
+    const restore = () => {
       button.textContent = label;
-      button.classList.toggle('done', done);
-      button._copyTimer = setTimeout(() => {
-        button.textContent = 'Copy';
-        button.classList.remove('done');
-      }, 1800);
+      button.classList.remove('done');
     };
     const write = async () => {
       try {
         await navigator.clipboard.writeText(text);
-        flash('Copied', true);
+        button.textContent = 'Copied';
+        button.classList.add('done');
+        setTimeout(restore, 1800);
       } catch {
         if (text === code.textContent) {
           const selection = getSelection();
@@ -123,7 +121,8 @@
           const range = document.createRange();
           range.selectNodeContents(code);
           selection.addRange(range);
-          flash('Selected', false);
+          button.textContent = 'Selected';
+          setTimeout(restore, 1800);
         } else {
           window.prompt('Copy code', text);
         }
@@ -973,8 +972,7 @@
     const padXBox = narrow ? 3 : 8;
     const top = [
       { x: cols[0], y: topY, w: boxW, h: boxH, padX: padXBox, label: 'Network Interface' },
-      { x: cols[1], y: topY, w: boxW, h: boxH, padX: padXBox, label: 'Network Driver' },
-      { x: cols[2], y: topY, w: boxW, h: boxH, padX: padXBox, label: 'XDP Hook' },
+      { x: cols[1], y: topY, w: cols[3] - gapX - cols[1], h: boxH, padX: padXBox, label: 'Network Driver', sub: 'XDP hook' },
       { x: cols[3], y: topY, w: boxW, h: boxH, padX: padXBox, label: 'eBPF Program', gold: true },
     ];
     const bottom = [
@@ -987,16 +985,15 @@
     const right = box => box.x + box.w;
     const left = box => box.x;
     drawConnection(ctx, t, makeLine(right(top[0]), midY(top[0]), left(top[1]), midY(top[1])), { ...style, arrow: true });
-    drawConnection(ctx, t, makeLine(right(top[1]), midY(top[1]), left(top[2]), midY(top[2])), { ...style, arrow: true });
-    drawConnection(ctx, t, makeLine(right(top[2]), midY(top[2]), left(top[3]), midY(top[3])), { ...style, arrow: false });
-    drawConnection(ctx, t, makeLine(top[2].x + top[2].w / 2, top[2].y + top[2].h, bottom[2].x + bottom[2].w / 2, bottom[2].y), { ...style, arrow: true });
+    drawConnection(ctx, t, makeLine(right(top[1]), midY(top[1]), left(top[2]), midY(top[2])), { ...style, arrow: false });
+    drawConnection(ctx, t, makeLine(bottom[2].x + bottom[2].w / 2, top[1].y + top[1].h, bottom[2].x + bottom[2].w / 2, bottom[2].y), { ...style, arrow: true });
     drawConnection(ctx, t, makeLine(left(bottom[2]), midY(bottom[2]), right(bottom[1]), midY(bottom[1])), { ...style, arrow: true });
     drawConnection(ctx, t, makeLine(left(bottom[1]), midY(bottom[1]), right(bottom[0]), midY(bottom[0])), { ...style, arrow: true });
     const fontSize = narrow ? 10.5 : 13.5;
+    const subSize = narrow ? 8 : 9.5;
     drawNode(ctx, t, top[0], { fontSize });
-    drawNode(ctx, t, top[1], { fontSize });
-    drawNode(ctx, t, top[2], { active: 1, fontSize });
-    drawNode(ctx, t, top[3], { fontSize });
+    drawNode(ctx, t, top[1], { fontSize, subSize });
+    drawNode(ctx, t, top[2], { fontSize });
     drawNode(ctx, t, bottom[0], { fontSize });
     drawNode(ctx, t, bottom[1], { fontSize });
     drawNode(ctx, t, bottom[2], { fontSize });
