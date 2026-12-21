@@ -133,7 +133,10 @@ The global site configuration is validated on every build:
 | `url` | yes | Valid `http(s)` URL with a host and no query/fragment. Trailing slash is normalised. Overridden by `SITE_URL` when set. |
 | `github` | yes | Valid `http(s)` URL with a host and no query/fragment. Used for header/footer links. |
 | `repository` | yes | Non-empty `owner/repo` string used to construct the correction issue URL. Overridden by `GITHUB_REPOSITORY` when set. |
-| `description` | yes | Non-empty site description used in meta description, footer, homepage and target preview. |
+| `description` | yes | Site description for the footer, RSS and preview. Also the fallback for home and About metadata. |
+| `homeTitle` | no | Homepage title before the blog name. Defaults to `Writings`. |
+| `homeDescription` | no | Homepage description for search, social previews and structured data. |
+| `aboutDescription` | no | About page description for search, social previews and structured data. |
 | `language` | yes | Non-empty language code used as `<html lang>` and RSS language. |
 | `readingWpm` | yes | Positive integer reading speed in words per minute. |
 

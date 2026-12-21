@@ -1,12 +1,14 @@
 """Run with python3 -m unittest discover -s tests."""
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -162,6 +164,31 @@ class Builds(unittest.TestCase):
         self.assertIn('href="posts/unicode/index.html"', latest)
         self.assertNotIn("[ongoing]", latest)
 
+    @patch.dict(os.environ, SITE_URL="https://example.org/blog", GITHUB_REPOSITORY="writer/source")
+    def test_metadata_and_footer(self):
+        post = self.items[0]["blogs"][0]
+        post.update(updated="2026-12-12", excerpt='Read "C" & </script> safely')
+        self.save()
+        self.build()
+        descriptions = set()
+        for file, suffix, schema in (("index.html", "", "WebSite"),
+                                     ("about.html", "about.html", "ProfilePage"),
+                                     ("posts/series-one/index.html", "posts/series-one/", "BlogPosting")):
+            html = (self.out/file).read_text()
+            url = "https://example.org/blog/" + suffix
+            self.assertIn(f'<link rel="canonical" href="{url}">', html)
+            self.assertIn(f'<meta property="og:url" content="{url}">', html)
+            self.assertIn('href="https://github.com/writer/source"', html.split('<footer')[1])
+            data = json.loads(html.split('<script type="application/ld+json">')[1].split('</script>')[0])
+            self.assertEqual(data["@type"], schema)
+            self.assertEqual(data["url"], url)
+            descriptions.add(data["description"])
+        self.assertEqual(len(descriptions), 3)
+        self.assertEqual(data["dateModified"], post["updated"])
+        self.assertEqual(data["datePublished"], post["published"])
+        self.assertEqual(data["description"], post["excerpt"])
+        self.assertEqual(data["keywords"], ["Test", "Series"])
+
     def test_visibility(self):
         self.build()
         self.items[1]["status"] = "draft"
@@ -171,6 +198,7 @@ class Builds(unittest.TestCase):
         self.assertFalse((self.out/"posts/unicode").exists())
         private = self.out/"posts/series-one/index.html"
         self.assertIn("noindex", private.read_text())
+        self.assertNotIn("application/ld+json", private.read_text())
         for f in [self.out/a for a in ("rss.xml","sitemap.xml","index.html","posts/series-two/index.html")]:
             self.assertNotIn("posts/series-one", f.read_text())
             self.assertNotIn("posts/unicode", f.read_text())

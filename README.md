@@ -1,6 +1,6 @@
 # Blog-site
 
-Source articles, companion code and publishing tools for Rinav’s blog.
+Source articles, companion code and publishing tools for my blog.
 
 ## Repository structure
 

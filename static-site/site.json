@@ -6,6 +6,9 @@
   "github": "https://github.com/rrrinav",
   "repository": "Rrrinav/blog-site",
   "description": "Writing about systems programming, Linux and firmware.",
+  "homeTitle": "Systems programming, Linux and firmware",
+  "homeDescription": "Explore Linux and firmware with Rinav through hands-on tutorials, interactive diagrams and code examples, starting with an eBPF packet filter built with XDP.",
+  "aboutDescription": "Meet Rinav, a systems programmer from Jammu who works on firmware and writes about how software interacts with hardware and the Linux kernel.",
   "language": "en",
   "readingWpm": 220
 }

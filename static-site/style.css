@@ -1517,6 +1517,17 @@ main {
     gap: 4px
 }
 
+.site-foot .site-source {
+    display: inline;
+    color: inherit;
+    white-space: nowrap
+}
+
+.site-source span {
+    color: var(--teal);
+    font-family: var(--mono)
+}
+
 .site-foot nav a[href$=".xml"]:before {
     content: '';
     width: 14px;

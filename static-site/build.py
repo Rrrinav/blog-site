@@ -403,12 +403,33 @@ def external_link_attrs(markup, site_url):
     return EXTERNAL_LINK.sub(replace, markup)
 
 
-def render(site, kind, heading, desc, content, path="", extra="", listed=True):
+def structured_data(site, kind, heading, desc, canonical, post):
+    author = {"@type": "Person", "name": site["author"],
+              "url": site["url"] + "about.html", "sameAs": site["github"]}
+    data = {"@context": "https://schema.org", "url": canonical,
+            "description": desc, "inLanguage": site["language"]}
+    if post:
+        data.update({"@type": "BlogPosting", "headline": heading, "author": author,
+                     "mainEntityOfPage": canonical, "datePublished": post["published"],
+                     "keywords": post["tags"]})
+        if "updated" in post:
+            data["dateModified"] = post["updated"]
+    elif kind == "about-page":
+        data.update({"@type": "ProfilePage", "name": heading, "mainEntity": author})
+    else:
+        data.update({"@type": "WebSite", "name": site["title"], "author": author})
+    # Prevent article text from closing the script element.
+    payload = json.dumps(data, ensure_ascii=False).replace("<", r"\u003c")
+    return f'<script type="application/ld+json">{payload}</script>'
+
+
+def render(site, kind, heading, desc, content, path="", extra="", listed=True, post=None):
     root = "../" * len(Path(path).parts)
+    canonical = site["url"] + (path + "/" if path else "about.html" if kind == "about-page" else "")
     values = {k: escape(str(v)) for k, v in site.items()}
     values.update(root=root, home=root+"index.html", heading=escape(heading), desc=escape(desc),
-                  canonical=escape(
-                      site["url"] + (path + "/" if path else "about.html" if kind == "about-page" else "")),
+                  canonical=escape(canonical), og_type="article" if post else "website",
+                  structured_data=structured_data(site, kind, heading, desc, canonical, post) if listed else "",
                   robots="" if listed else '<meta name="robots" content="noindex">', kind=kind,
                   content=content, extra=extra)
     for piece in ("header", "footer"):
@@ -484,7 +505,7 @@ def post_page(site, p, out, standalone):
                        stamp(p["updated"]) if p.get("updated") else "",
                        body=body, outline=template("templates/outline.html", toc=toc), nav=nav, issue=escape(issue))
     write(dest / "index.html", render(site, "article",
-          p["title"], p["excerpt"], content, str(path), extra, p["listed"]))
+          p["title"], p["excerpt"], content, str(path), extra, p["listed"], post=p))
 
 
 def feeds(site, posts, out):
@@ -548,7 +569,7 @@ def generate(out, target=False):
         shell = render(site, "article", "Article preview", site["description"],
                        '<main class="reading"><article class="post"><!-- ARTICLE --></article>' +
                        template("templates/outline.html", toc=""),
-                       extra='<script defer src="canvas.js"></script>')
+                       extra='<script defer src="canvas.js"></script>', listed=False)
         write(out/"preview.html", shell.replace('href="index.html#writings"', 'href="#"').replace('href="index.html"',
               'href="#"').replace('href="about.html"', 'href="#"').replace('href="rss.xml"', 'href="#"'))
         contract = json.loads(read(out/"design.json"))
@@ -573,10 +594,11 @@ def generate(out, target=False):
             site["location"]), github=escape(site["github"]))
         home = template("index.html", latest=latest_writing(posts),
                         rows="\n".join(listing(items)), **values)
-        write(out/"index.html", render(site, "home", "Writings",
-              site["description"], home, extra='<script defer src="landscape.js"></script>'))
-        write(out/"about.html", render(site, "about-page", "About",
-              site["description"], template("about.html", **values)))
+        write(out/"index.html", render(site, "home", site.get("homeTitle", "Writings"),
+              site.get("homeDescription", site["description"]),
+              home, extra='<script defer src="landscape.js"></script>'))
+        write(out/"about.html", render(site, "about-page", "About " + site["author"],
+              site.get("aboutDescription", site["description"]), template("about.html", **values)))
         singles = [p for p in reversed(
             posts) if p["listed"] and "siblings" not in p]
         for post in posts:
