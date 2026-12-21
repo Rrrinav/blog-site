@@ -2,6 +2,8 @@
 
 Source articles, companion code and publishing tools for my blog.
 
+Heavily used AI in making this except the blog, they are written by me.
+
 ## Repository structure
 
 - `blogs/` holds finalized Markdown, including AI instructions and component definitions.
