@@ -1,11 +1,22 @@
 (()=>{
 'use strict';
 const root = document.documentElement;
+const discussion = document.querySelector('.post-discussion .giscus');
+if (discussion) {
+  const client = document.createElement('script');
+  client.src = 'https://giscus.app/client.js';
+  client.async = true;
+  client.crossOrigin = 'anonymous';
+  Object.assign(client.dataset, discussion.dataset, {theme: root.dataset.theme});
+  discussion.append(client);
+}
 const theme = document.querySelector('#theme');
 const scheme = matchMedia('(prefers-color-scheme: light)');
 if(theme){theme.hidden = false;
 theme.onclick = () => {
   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  discussion?.querySelector('iframe')?.contentWindow?.postMessage(
+    {giscus: {setConfig: {theme: root.dataset.theme}}}, 'https://giscus.app');
   try { localStorage.theme = root.dataset.theme; } catch {}
 };
 

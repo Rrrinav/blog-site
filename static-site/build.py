@@ -499,7 +499,13 @@ def post_page(site, p, out, standalone):
     if notice:
         notice = f'<div class="callout warning status"><b>{
             notice}</b>{escape(notice_text)}</div>'
-    content = template("templates/post.html", notice=notice, series=series, heading=escape(p["title"]), desc=escape(p["excerpt"]),
+    comments = ""
+    giscus = site.get("giscus", {})
+    if p["listed"] and giscus.get("repoId") and giscus.get("categoryId"):
+        comments = template("templates/comments.html", repo=escape(site["repository"]),
+                            repo_id=escape(giscus["repoId"]), category=escape(text(giscus, "category")),
+                            category_id=escape(giscus["categoryId"]), term=escape(p["id"]))
+    content = template("templates/post.html", comments=comments, notice=notice, series=series, heading=escape(p["title"]), desc=escape(p["excerpt"]),
                        author=escape(site["author"]), stamp=stamp(p["published"]), mins=max(1, math.ceil(words/site["readingWpm"])),
                        edit=" · Updated " +
                        stamp(p["updated"]) if p.get("updated") else "",

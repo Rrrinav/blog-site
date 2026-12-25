@@ -189,6 +189,24 @@ class Builds(unittest.TestCase):
         self.assertEqual(data["description"], post["excerpt"])
         self.assertEqual(data["keywords"], ["Test", "Series"])
 
+    def test_giscus(self):
+        post = self.out/"posts/series-two/index.html"
+        site = self.src/"site.json"
+        config = json.loads(site.read_text())
+        config.pop("giscus", None)
+        site.write_text(json.dumps(config))
+        self.build()
+        self.assertNotIn('class="giscus"', post.read_text())
+        config["giscus"] = dict(repoId="repo-id", category="Announcements", categoryId="category-id")
+        site.write_text(json.dumps(config))
+        self.items[1]["status"] = "unlisted"
+        self.save()
+        self.build()
+        self.assertIn('data-term="series-two"', post.read_text())
+        self.assertIn('data-reactions-enabled="1"', post.read_text())
+        for path in ("index.html", "about.html", "posts/unicode/index.html"):
+            self.assertNotIn('class="giscus"', (self.out/path).read_text())
+
     def test_visibility(self):
         self.build()
         self.items[1]["status"] = "draft"

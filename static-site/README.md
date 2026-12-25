@@ -64,6 +64,18 @@ Keep article Markdown separate. The workflow reads `current/blog.md` and
 finalization saves the complete Markdown, including AI instructions, to
 `blogs/<project>.md` at the repository root.
 
+## Comments and reactions
+
+Enable Discussions under **Settings → General → Features** in the public GitHub repository.
+Install [Giscus](https://github.com/apps/giscus) for that repository, then enter its name at
+[giscus.app](https://giscus.app/) and select **Announcements**. Copy the generated
+`data-repo-id`, `data-category` and `data-category-id` values into `giscus.repoId`,
+`giscus.category` and `giscus.categoryId` in `site.json`. These identifiers are public.
+
+Both IDs must be present for the widget to appear on listed posts. Keep each blog's
+`id` stable because it identifies the discussion even if you change the title or URL.
+After deployment, leave a reaction to create the first thread and check it on GitHub.
+
 ## Tests
 
 ```sh

@@ -1111,6 +1111,20 @@ main {
     background: color-mix(in srgb, var(--teal) 15%, transparent)
 }
 
+.post-discussion {
+    margin-top: 36px;
+    padding-top: 22px;
+    border-top: var(--line);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px
+}
+
+.post-discussion > a { font: 13px var(--mono) }
+.post-discussion .giscus { width: 100% }
+
 .correction {
     text-align: right;
     font-size: 14px;

@@ -1,0 +1,31 @@
+# Naive-Bayes classifier to filter network packets using eBPF
+
+We now have a basic understanding of the [eBPF basics and programming](link_to_that_blog) but how do we use that to build a network packet filter that can actually filter the traffic to our system?
+
+This can be done in two simple parts:
+1. A packet filter: a program that will just tell which packet is good and which isn't
+2. A packet dropper: will use the filter and drop those packets.
+
+We then just combine these two to have a finalised filter.
+
+---
+## Packet Filter
+
+How do we know which packet is good and which isn't? A really difficult problem which is still being solved today, but there are pre-existing solutions that we can use.
+
+We could use:
+1. A simple neural network (with attention)
+2. Hardcode rules:
+    E.g. a packet containing certain words is bad,  a packet of certains size is bad etc.
+3. Write some other AI-algorithm.
+
+For this blog's prupose, we will be using the third option, we will use a Naive-Bayes classifier. Why? It is one of the simpler classifiers which is easier to implement, and once we know how to integrate the classifiers, we can plug any other and use it.
+
+**What is a Naive Bayes classifier?**
+
+The most common definition is:
+> *Naive Bayes methods are a set of supervised learning algorithms based on applying Bayes’ theorem with the “naive” assumption of conditional independence between every pair of features given the value of the class variable*
+
+A lot of words, we will break it down properly.
+
+### Naive-Baye's theorem

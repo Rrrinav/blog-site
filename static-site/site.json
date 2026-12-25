@@ -5,6 +5,11 @@
   "url": "https://rrrinav.github.io/blog-site",
   "github": "https://github.com/rrrinav",
   "repository": "Rrrinav/blog-site",
+  "giscus": {
+    "repoId": "R_kgDOWZUzYw",
+    "category": "Announcements",
+    "categoryId": "DIC_kwDOWZUzY84DOV3D"
+  },
   "description": "Writing about systems programming, Linux and firmware.",
   "homeTitle": "Systems programming, Linux and firmware",
   "homeDescription": "Explore Linux and firmware with Rinav through hands-on tutorials, interactive diagrams and code examples, starting with an eBPF packet filter built with XDP.",
